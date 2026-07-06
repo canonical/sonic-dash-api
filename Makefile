@@ -2,7 +2,7 @@
 SHELL = /bin/bash
 .SHELLFLAGS += -e
 
-CXX_FLAGS := -std=c++14 -g -O2
+CXX_FLAGS := -std=c++17 -g -O2
 RM := rm -rf
 CP := cp -rf
 MKDIR := mkdir
@@ -68,7 +68,7 @@ uninstall:
 	$(RM) $(INSTALLED_PYTHON_DIR)
 
 test: swig dashapi.so
-	g++ -std=c++14 \
+	g++ -std=c++17 \
 		-D PROTO_PATH=\"$(DASH_API_PROTO_DIR)\" \
 		-I $(BUILD_DIR) -I $(MISC_DIR) \
 		$(wildcard $(TEST_DIR)/*.cpp) \
